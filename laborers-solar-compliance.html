@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illinois Solar Projects: Worker Residency & Equity Compliance | Chicagoland Laborers District Council</title>
+  <meta name="description" content="Illinois Shines solar projects are subject to two important labor compliance requirements. The Chicagoland Laborers District Council can help you meet both." />
+
+  <!--
+  ============================================================
+  FONTS
+  ============================================================
+  We use two fonts loaded from Google Fonts:
+  - "Libre Baskerville": a refined serif for headings, giving
+    the page a law firm / institutional character
+  - "Source Sans 3": a clean, readable sans-serif for body text
+  To change fonts, update the <link> tag below and the
+  CSS variables --font-heading and --font-body further down.
+  ============================================================
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* ============================================================
+       CSS CUSTOM PROPERTIES (VARIABLES)
+       ============================================================
+       All colors, fonts, and spacing are defined here.
+       If you want to change the color scheme or typography,
+       this is the place to do it.
+       ============================================================ */
+
+    :root {
+      /* --- Brand colors (LIUNA blue and orange) --- */
+      --color-blue:        #1A3A5C;   /* Deep LIUNA navy blue — used for headings, borders */
+      --color-blue-mid:    #2256A0;   /* Medium blue — used for links and accents */
+      --color-blue-light:  #E8EFF7;   /* Pale blue — used for subtle backgrounds */
+      --color-orange:      #C85A00;   /* LIUNA orange — used for highlights and CTAs */
+      --color-orange-light:#FFF4EC;   /* Pale orange — used for callout backgrounds */
+
+      /* --- Neutral tones --- */
+      --color-ink:         #1A1A1A;   /* Near-black for body text */
+      --color-ink-mid:     #4A4A4A;   /* Medium gray for secondary text */
+      --color-ink-light:   #767676;   /* Light gray for captions and metadata */
+      --color-rule:        #D8DDE5;   /* Hairline color for dividers */
+      --color-bg:          #FAFBFC;   /* Page background */
+      --color-surface:     #FFFFFF;   /* Card and section surface */
+
+      /* --- Typography --- */
+      --font-heading: 'Libre Baskerville', Georgia, serif;
+      --font-body:    'Source Sans 3', 'Helvetica Neue', sans-serif;
+
+      /* --- Spacing scale --- */
+      --space-xs:   0.5rem;
+      --space-sm:   1rem;
+      --space-md:   1.75rem;
+      --space-lg:   3rem;
+      --space-xl:   5rem;
+
+      /* --- Layout --- */
+      --max-width:  780px;   /* Maximum width of the content column */
+      --border-rad: 3px;     /* Subtle border radius on cards and buttons */
+    }
+
+    /* ============================================================
+       DARK MODE
+       ============================================================
+       These variables automatically override the light mode
+       values when the user's OS is set to dark mode.
+       ============================================================ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-blue:        #7BAFD4;
+        --color-blue-mid:    #8EC4E8;
+        --color-blue-light:  #1A2535;
+        --color-orange:      #E87A30;
+        --color-orange-light:#2A1E12;
+        --color-ink:         #E8EAF0;
+        --color-ink-mid:     #A8AEBB;
+        --color-ink-light:   #6E7585;
+        --color-rule:        #2E3444;
+        --color-bg:          #111520;
+        --color-surface:     #181D2E;
+      }
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 17px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--color-ink);
+      background-color: var(--color-bg);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+       ============================================================ */
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-column {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* ============================================================
+       SITE HEADER / NAV BAR
+       ============================================================
+       The thin top bar with the organization name.
+       To update the name or logo, edit the text inside
+       .site-header .org-name below.
+       ============================================================ */
+    .site-header {
+      border-bottom: 1px solid var(--color-rule);
+      background-color: var(--color-surface);
+      padding: var(--space-sm) 0;
+    }
+
+    .site-header .content-column {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .org-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+      text-decoration: none;
+    }
+
+    .header-cta {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-orange);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-orange);
+      padding-bottom: 1px;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover { opacity: 0.7; }
+
+    /* ============================================================
+       HERO / PAGE TITLE SECTION
+       ============================================================ */
+    .hero {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-orange);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-blue);
+      max-width: 640px;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-lede {
+      font-size: 1.05rem;
+      color: var(--color-ink-mid);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    .hero-lede strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       ARTICLE BODY — SECTIONS
+       ============================================================ */
+    .article-body {
+      padding: var(--space-lg) 0;
+    }
+
+    .article-section {
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .article-section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Section label (small caps above heading) */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-blue-mid);
+      margin-bottom: var(--space-xs);
+    }
+
+    .article-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-blue);
+      margin-bottom: var(--space-md);
+    }
+
+    .article-section h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-ink);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+
+    .article-section p {
+      color: var(--color-ink-mid);
+      margin-bottom: var(--space-sm);
+      max-width: 680px;
+    }
+
+    .article-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-section strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       CALLOUT BOX
+       ============================================================
+       The highlighted box used to call out key facts.
+       To change the callout content, find the <div class="callout">
+       element in the HTML below and edit its text.
+       ============================================================ */
+    .callout {
+      background-color: var(--color-blue-light);
+      border-left: 3px solid var(--color-blue-mid);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: 0 var(--border-rad) var(--border-rad) 0;
+    }
+
+    .callout p {
+      color: var(--color-ink) !important;
+      margin-bottom: 0 !important;
+      font-size: 0.95rem;
+      max-width: none !important;
+    }
+
+    .callout strong {
+      color: var(--color-blue) !important;
+    }
+
+    /* Orange variant for the exposure/risk callout */
+    .callout--orange {
+      background-color: var(--color-orange-light);
+      border-left-color: var(--color-orange);
+    }
+
+    .callout--orange strong {
+      color: var(--color-orange) !important;
+    }
+
+    /* ============================================================
+       STAT TILES
+       ============================================================
+       The two-up grid showing MES percentages.
+       ============================================================ */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .stat-tile {
+      border: 1px solid var(--color-rule);
+      border-top: 3px solid var(--color-blue-mid);
+      background: var(--color-surface);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+    }
+
+    .stat-tile .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      line-height: 1;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-tile .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-ink-mid);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       CONTACT / CTA SECTION
+       ============================================================
+       This section contains the contact form and the
+       closing value proposition.
+
+       *** HOW TO UPDATE THE CONTACT FORM ***
+       Scroll down to the <section class="cta-section"> element.
+       The form fields are standard HTML inputs. You can:
+         - Change where the form submits by updating the
+           "action" attribute on the <form> tag
+         - Add or remove fields by copying/editing the
+           .form-group blocks
+         - Change the button text inside the <button> tag
+         - Add a mailto: fallback if you don't have a
+           form backend by setting action="mailto:you@youremail.com"
+           and method="post" and enctype="text/plain"
+       ============================================================ */
+    .cta-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-rule);
+      padding: var(--space-xl) 0;
+    }
+
+    .cta-section .content-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .cta-left h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--color-blue);
+      line-height: 1.25;
+      margin-bottom: var(--space-md);
+    }
+
+    .cta-left p {
+      color: var(--color-ink-mid);
+      margin-bottom: var(--space-sm);
+      font-size: 0.95rem;
+    }
+
+    .cta-left p:last-child { margin-bottom: 0; }
+
+    /* --- Form styles --- */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-mid);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-ink);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--border-rad);
+      padding: 0.6rem 0.8rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23767676' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.8rem center;
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-blue-mid);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: var(--color-blue);
+      border: none;
+      border-radius: var(--border-rad);
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--color-blue-mid);
+    }
+
+    /* Form success message (hidden by default, shown via JS) */
+    .form-success {
+      display: none;
+      padding: var(--space-md);
+      border: 1px solid var(--color-rule);
+      border-left: 3px solid var(--color-orange);
+      background: var(--color-orange-light);
+    }
+
+    .form-success p {
+      color: var(--color-ink);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ============================================================
+       SITE FOOTER
+       ============================================================ */
+    .site-footer {
+      border-top: 1px solid var(--color-rule);
+      padding: var(--space-lg) 0;
+      margin-top: auto;
+    }
+
+    .site-footer .content-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .footer-org {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+    }
+
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: var(--color-ink-light);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+       ============================================================
+       Adjustments for screens narrower than 640px.
+       ============================================================ */
+    @media (max-width: 640px) {
+
+      .hero {
+        padding: var(--space-lg) 0 var(--space-md);
+      }
+
+      .cta-section .content-column {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ============================================================
+       SUBTLE PAGE-LOAD FADE-IN
+       ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+    .hero h1      { animation: fadeUp 0.5s ease 0.08s both; }
+    .hero-lede    { animation: fadeUp 0.5s ease 0.16s both; }
+
+  </style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- ============================================================
+       SITE HEADER
+       To update the organization name, edit the text below.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="content-column">
+      <a href="#" class="org-name">Chicagoland Laborers District Council</a>
+      <a href="#contact" class="header-cta">Get in touch</a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       To update the page title or introduction, edit below.
+       ============================================================ -->
+  <section class="hero">
+    <div class="content-column">
+      <p class="hero-eyebrow">Labor Compliance Alert &mdash; May 2026</p>
+      <h1>Illinois solar projects: worker residency and equity compliance</h1>
+      <p class="hero-lede">
+        If a solar project is enrolled in the Illinois Shines REC program, it qualifies
+        as a public works project under the <strong>Employment of Illinois Workers on Public
+        Works Act</strong> and that has important compliance implications that developers, EPCs, 
+        and contractors need to understand. The Illinois Department of Labor confirmed this applicability in May 2026.
+        </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ARTICLE BODY
+       ============================================================ -->
+  <main class="article-body">
+    <div class="content-column">
+
+      <!-- --------------------------------------------------------
+           SECTION 1: THE 90% REQUIREMENT
+           -------------------------------------------------------- -->
+      <section class="article-section">
+        <p class="section-label">Requirement one</p>
+        <h2>The Illinois worker residency requirement</h2>
+
+        <p>
+          When Illinois unemployment exceeds 5% for two consecutive months, any contractor
+          on a covered public works project must ensure that <strong>at least 90% of laborers
+          on that project are Illinois residents</strong>, defined as anyone who has
+          lived in Illinois for at least 30 days and intends to remain. The requirement applies
+          to all labor: skilled, semi-skilled, unskilled, manual, and non-manual. Limited
+          exceptions exist for up to three non-resident executive and technical experts
+          per contractor.
+        </p>
+
+        <h3>When does it apply?</h3>
+        <p>
+          The requirement is triggered by a specific unemployment threshold, not a fixed
+          calendar date. It activates during any month that follows two consecutive months
+          of Illinois unemployment above 5% as measured by the U.S. Bureau of Labor Statistics.
+        </p>
+        <p>
+          This means compliance isn't static. Illinois unemployment can cross that threshold
+          and the requirement can become active mid-project. Solar projects have long
+          development and construction timelines. Getting your labor sourcing in order before
+          the trigger hits is considerably easier than scrambling to cure a gap after the fact.
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>Confirmed May 2026:</strong> The Illinois Department of Labor has confirmed
+            that Illinois Shines REC projects qualify as public works under this Act, as funds
+            are administered by the Illinois Power Agency, a state agency.
+          </p>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------
+           SECTION 2: MINIMUM EQUITY STANDARD
+           -------------------------------------------------------- -->
+      <section class="article-section">
+        <p class="section-label">Requirement two</p>
+        <h2>The Minimum Equity Standard: a second requirement on the same projects</h2>
+
+        <p>
+          Illinois Shines projects are also subject to the Minimum Equity Standard (MES)
+          under the Climate and Equitable Jobs Act (CEJA). The MES requires that a growing
+          percentage of your project workforce be made up of <strong>Equity Eligible Persons
+          (EEPs)</strong>, a defined category that includes graduates of state clean
+          energy training programs, residents of Equity Investment Eligible Communities, foster
+          care graduates, and others.
+        </p>
+
+        <!-- Stat tiles showing the escalating MES requirements -->
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-number">10%</div>
+            <div class="stat-label">2024&ndash;25 requirement</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-number">14%</div>
+            <div class="stat-label">2025&ndash;26 requirement</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-number">30%</div>
+            <div class="stat-label">Required by 2030</div>
+          </div>
+        </div>
+
+        <p>
+          The MES applies to each participating entity's workforce, meaning all
+          subcontractors along the labor chain, not just direct hires. Like the residency requirement, 
+          it is the kind of documented workforce obligation that shows up in third-party audits.
+        </p>
+      </section>
+
+      <!-- --------------------------------------------------------
+           SECTION 3: EXPOSURE / RISK
+           -------------------------------------------------------- -->
+      <section class="article-section">
+        <p class="section-label">Understanding your exposure</p>
+        <h2>What's the actual risk?</h2>
+
+        <p>
+          Civil penalties under the Employment of Illinois Workers on Public Works Act are
+          real but manageable: up to $1,000 per violation for a first offense, scaling
+          to $15,000 for repeat violations.
+        </p>
+
+        <h3>The private right of action</h3>
+        <p>
+          The more significant risk is the private right of action under Section 7.15 of
+          the Act. Any interested party can file suit in circuit court without exhausting
+          administrative remedies, and collect <strong>$500 per worker per day</strong> for
+          each violation, plus attorney's fees. Each worker, each day, is a separate violation.
+          On a large solar project that exposure can compound quickly and the statute of
+          limitations runs three years from the date of project completion and acceptance.
+        </p>
+
+        <div class="callout callout--orange">
+          <p>
+            <strong>The financing risk:</strong> For developers carrying tax equity financing
+            or construction loans, labor compliance gaps are the kind of issue that
+            surfaces in third-party audits. Lenders and tax equity partners don't like
+            surprises and surprises at that stage are harder to manage than
+            proactive compliance.
+          </p>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------
+           SECTION 4: WHAT THIS MEANS IN PRACTICE
+           -------------------------------------------------------- -->
+      <section class="article-section">
+        <p class="section-label">What this means in practice</p>
+        <h2>One relationship, two requirements covered</h2>
+
+        <p>
+          The simplest and most defensible path to compliance on both requirements is sourcing
+          your labor through local unions with members who are Illinois residents. A signed agreement, like the Tri-Trade Solar Agreement, 
+          gives EPCs and contractors documented access to a qualified, resident workforce.
+        </p>
+        <p>
+          Because LIUNA knows which members qualify as Equity Eligible Persons, we can
+          help you meet your MES obligations at the same time, through the same
+          relationship. EPCs we work with are able to get ahead of both requirements before
+          they come up in a financing audit.
+        </p>
+        <p>
+          Subcontractors and other trades on your project are subject to the same requirements.
+          Getting your entire labor chain aligned early is less risky than trying to retrofit
+          compliance after contracts are signed.
+        </p>
+      </section>
+
+    </div><!-- /.content-column -->
+  </main>
+
+  <!-- ============================================================
+       CONTACT / CTA SECTION
+       ============================================================
+       HOW TO UPDATE THE FORM:
+
+       1. To change where form data is sent, update the "action"
+          attribute on the <form> tag below. For a simple mailto
+          fallback, use:
+            action="mailto:yourname@youremail.com"
+            method="post"
+            enctype="text/plain"
+
+       2. To add a new field, copy one of the <div class="form-group">
+          blocks and paste it where you want the new field to appear.
+          Update the "id", "name", and <label> text accordingly.
+
+       3. To remove a field, delete the entire <div class="form-group">
+          block for that field.
+
+       4. To change the button text, edit the text inside the
+          <button> tag at the bottom of the form.
+
+       5. The success message shown after submission is in the
+          <div class="form-success"> block. Edit that text freely.
+       ============================================================ -->
+  <section class="cta-section" id="contact">
+    <div class="content-column">
+
+      <div class="cta-left">
+        <h2>If you're working on an Illinois Shines project, we'd like to talk.</h2>
+        <p>
+          The Chicagoland Laborers District Council represents skilled construction
+          laborers across the Chicago metropolitan area. Connecting developers and EPCs
+          with qualified local workers, and helping them satisfy both the Illinois
+          worker residency requirement and the Minimum Equity Standard, is a core
+          part of what we do.
+        </p>
+        <p>
+          Tell us about your project and we'll be in touch promptly.
+        </p>
+      </div>
+
+      <div class="cta-right">
+
+        <!-- SUCCESS MESSAGE (hidden until form is submitted) -->
+        <div class="form-success" id="form-success">
+          <p><strong>Thank you.</strong> We'll be in touch shortly.</p>
+        </div>
+
+        <!--
+          CONTACT FORM
+          Change the action="" below to your form handler URL.
+          Common options:
+            - Formspree:  action="https://formspree.io/f/YOUR_FORM_ID"
+            - Netlify:    add data-netlify="true" to the <form> tag
+            - Mailto:     action="mailto:you@email.com" method="post" enctype="text/plain"
+        -->
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="#"
+          method="post"
+        >
+
+          <!-- Field: Name -->
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Jane Smith"
+              required
+            />
+          </div>
+
+          <!-- Field: Company -->
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              placeholder="Company name"
+              required
+            />
+          </div>
+
+          <!-- Field: Email -->
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="jane@company.com"
+              required
+            />
+          </div>
+
+          <!-- Field: Phone (optional) -->
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="(312) 000-0000"
+            />
+          </div>
+
+          <!-- Field: Role / how they describe themselves -->
+          <div class="form-group">
+            <label for="role">I am a&hellip;</label>
+            <select id="role" name="role" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="developer">Solar developer</option>
+              <option value="epc">EPC / general contractor</option>
+              <option value="subcontractor">Subcontractor</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Field: Message -->
+          <div class="form-group">
+            <label for="message">Tell us about your project (optional)</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Project location, timeline, scope, questions&hellip;"
+            ></textarea>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn-submit">Get in touch</button>
+
+        </form>
+      </div><!-- /.cta-right -->
+
+    </div><!-- /.content-column -->
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="content-column">
+      <p class="footer-org">Chicagoland Laborers District Council &mdash; LIUNA</p>
+      <p class="footer-disclaimer">
+        This page is provided for informational purposes and does not constitute legal advice.
+        Requirements under the Employment of Illinois Workers on Public Works Act and the
+        Climate and Equitable Jobs Act depend on current unemployment conditions, program year,
+        and project-specific facts. Consult qualified legal counsel for advice specific
+        to your situation.
+      </p>
+    </div>
+  </footer>
+
+</div><!-- /.page-shell -->
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================
+     This small script handles the form submission UX.
+     It shows a success message after the user submits the form.
+
+     If you connect the form to a real backend (Formspree, Netlify,
+     etc.), you may not need this — those services handle redirects
+     or success states on their own. In that case you can remove
+     or ignore this block.
+     ============================================================ -->
+<script>
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('form-success');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      /*
+        If you have a real form action URL set above, remove the
+        e.preventDefault() line so the form submits normally.
+        The success message below is for demo/placeholder use only.
+      */
+      e.preventDefault();
+
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    });
+  }
+</script>
+
+</body>
+</html>
